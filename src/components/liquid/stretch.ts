@@ -59,7 +59,11 @@ export interface StretchPointerEvent {
 }
 
 export interface StretchHost {
+  /* The trigger's height — and its width too, unless buttonWidth says
+     otherwise (a labeled pill). Pulls are measured from the button's center,
+     so the engine needs the true box, not a square guess. */
   buttonSize: number;
+  buttonWidth?: number;
   /* How far the pulled aux body leans after the finger — 0.22 for the speed
      dial's drops, 0.14 for the heavier dropdown panels. (The trigger's lean
      is the engine's own: 0.18 for the circle, 0.28 for the icon.) */
@@ -274,9 +278,8 @@ export function createLiquidStretch(host: StretchHost): LiquidStretch {
     if (!anchorRect) {
       return;
     }
-    const half = host.buttonSize / 2;
-    const dx = event.clientX - (anchorRect.left + half + grabBase.x);
-    const dy = event.clientY - (anchorRect.top + half + grabBase.y);
+    const dx = event.clientX - (anchorRect.left + (host.buttonWidth ?? host.buttonSize) / 2 + grabBase.x);
+    const dy = event.clientY - (anchorRect.top + host.buttonSize / 2 + grabBase.y);
     const dist = Math.hypot(dx, dy);
     stretchDist = dist;
     /* Small dead zone in the middle; past it the finger follows the cursor

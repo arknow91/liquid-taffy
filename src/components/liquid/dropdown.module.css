@@ -1,12 +1,13 @@
 /* THE DROPDOWN'S SURFACE — one copy, worn by both variants.
 
-   LiquidAdd hangs its panel above the button; LiquidMorph pours the button
-   itself into the panel's place. That difference is TWO numbers — where the
-   panel's box sits — and it is the only thing either host still owns. Every
-   other pixel of the picture is here: the crisp bodies, the goo canvas, the
-   rows and their wash, the glyph, the trigger. They were two files that had
-   drifted into two different sets of comments around the same rules; a fix
-   to one of them was a fix to one of them.
+   LiquidAdd rides the LiquidAnchor shell, which reads these classes and
+   writes every size- and placement-dependent number inline from its solved
+   geometry (liquid/anchor-geometry.ts); LiquidMorph pours the button itself
+   into the panel's place and still owns its box here. Every other pixel of
+   the picture is this file's: the crisp bodies, the goo canvas, the rows and
+   their wash, the glyph, the trigger. They were two files that had drifted
+   into two different sets of comments around the same rules; a fix to one of
+   them was a fix to one of them.
 
    No colour is named in this file either — the palette (styles/tokens.css)
    hands over both frames, and the two rules keyed on [data-theme] are the
