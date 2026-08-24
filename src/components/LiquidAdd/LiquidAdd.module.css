@@ -1,53 +1,32 @@
-/* Liquid add — Figma "Admin" 9672:1879. A plus circle that pours a dropdown
-   out of itself, CENTERED above the button.
+/* Liquid add — the ROWS only. The dropdown's surface (bodies, goo, seam,
+   trigger, panel box) is the shell's, liquid/LiquidAnchor.tsx, wearing
+   liquid/dropdown.module.css directly; what is left here is the content this
+   demo pours into it. */
 
-   Everything the two dropdowns share — bodies, goo, seam, rows, wash, glyph,
-   trigger — is ONE file: liquid/dropdown.module.css. What is left here is the
-   only thing that makes this variant itself: the panel hangs 14px ABOVE the
-   button, which is a single number, twice. */
-
-.anchor {
-  composes: anchor from "../liquid/dropdown.module.css";
-}
-
-.bodies {
-  composes: bodies from "../liquid/dropdown.module.css";
-}
-
-.triggerBody {
-  composes: triggerBody from "../liquid/dropdown.module.css";
-}
-
-/* The panel's spot: centered on the button, 14px of air above it. */
-.panelBody {
-  composes: panelBody from "../liquid/dropdown.module.css";
-  bottom: 46px; /* button 32 + 14 gap */
-}
-
-.panelBodyShape {
-  composes: panelBodyShape from "../liquid/dropdown.module.css";
-}
-
-.goo {
-  composes: goo from "../liquid/dropdown.module.css";
-}
-
-.blob {
-  composes: blob from "../liquid/dropdown.module.css";
-}
-
-.seam {
-  composes: seam from "../liquid/dropdown.module.css";
-}
-
-/* The rows ride the same rect as the body above them. */
-.panel {
-  composes: panel from "../liquid/dropdown.module.css";
-  bottom: 46px;
+/* The content's own frame, filling the shell's bare panel box: the padding
+   the rows sit in, the column they stack in, and the positioning context the
+   travelling hover measures against. The wash variables and the data-wash
+   close gate live here too — they are content state, not shell state. */
+.rows {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
 }
 
 .item {
   composes: item from "../liquid/dropdown.module.css";
+}
+
+/* The run's own opacity is a VARIABLE, so the close can pull every wash down
+   as one before the panel dives (see dropdown.module.css for the wash
+   itself). Selection changes fade on the item's transition; the close turns
+   that transition off and drives the variable, so the two never chase each
+   other. */
+.rows[data-wash] .item::before {
+  transition: none;
 }
 
 .itemIcon {
@@ -60,12 +39,4 @@
 
 .itemLabel {
   composes: itemLabel from "../liquid/dropdown.module.css";
-}
-
-.trigger {
-  composes: trigger from "../liquid/dropdown.module.css";
-}
-
-.triggerIcon {
-  composes: triggerIcon from "../liquid/dropdown.module.css";
 }
